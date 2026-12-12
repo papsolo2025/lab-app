@@ -6,7 +6,9 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # ---- runtime stage: small image, non-root user ----
 FROM python:3.13-slim
-RUN useradd --create-home --uid 10001 appuser
+RUN useradd --create-home --uid 10001 appuser \
+ && python -m pip uninstall -y pip \
+ && rm -rf /usr/local/lib/python3.13/ensurepip
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY orders_api/ orders_api/
